@@ -1,0 +1,197 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --surface-canvas: #f8fafc;
+  --surface-panel: #ffffff;
+  --ink-primary: #0f172a;
+
+  /* Theme-aware SVG schematic tokens (Light mode) */
+  --svg-wire: #334155;
+  --svg-axis: #94a3b8;
+  --svg-grid-ring: #cbd5e1;
+  --svg-grid-line: #e2e8f0;
+  --svg-node: #0f172a;
+  --svg-text: #334155;
+  --svg-muted: #64748b;
+  --svg-halo: #ffffff;
+  --svg-box-bg: #ffffff;
+
+  --svg-blue: #1d4ed8;
+  --svg-blue-bg: #eff6ff;
+  --svg-green: #047857;
+  --svg-green-bg: #ecfdf5;
+  --svg-green-sel: #d1fae5;
+  --svg-green-sub: #065f46;
+  --svg-orange: #c2410c;
+  --svg-orange-bg: #fff7ed;
+  --svg-orange-sel: #ffedd5;
+  --svg-orange-sub: #9a3412;
+  --svg-cyan: #0e7490;
+  --svg-cyan-bg: #ecfeff;
+  --svg-cyan-sel: #cffafe;
+  --svg-cyan-sub: #155e75;
+  --svg-rose: #be123c;
+  --svg-rose-bg: #fff1f2;
+  --svg-violet: #7c3aed;
+  --svg-violet-bg: #f5f3ff;
+}
+
+.dark {
+  --surface-canvas: #020617;
+  --surface-panel: #0f172a;
+  --ink-primary: #f1f5f9;
+
+  /* Theme-aware SVG schematic tokens (Dark mode) */
+  --svg-wire: #94a3b8;
+  --svg-axis: #64748b;
+  --svg-grid-ring: #334155;
+  --svg-grid-line: #1e293b;
+  --svg-node: #f8fafc;
+  --svg-text: #e2e8f0;
+  --svg-muted: #94a3b8;
+  --svg-halo: #0b1120;
+  --svg-box-bg: #0f172a;
+
+  --svg-blue: #60a5fa;
+  --svg-blue-bg: #172554;
+  --svg-green: #34d399;
+  --svg-green-bg: #064e3b;
+  --svg-green-sel: #065f46;
+  --svg-green-sub: #a7f3d0;
+  --svg-orange: #fb923c;
+  --svg-orange-bg: #431407;
+  --svg-orange-sel: #7c2d12;
+  --svg-orange-sub: #fed7aa;
+  --svg-cyan: #22d3ee;
+  --svg-cyan-bg: #083344;
+  --svg-cyan-sel: #155e75;
+  --svg-cyan-sub: #a5f3fc;
+  --svg-rose: #fb7185;
+  --svg-rose-bg: #4c0519;
+  --svg-violet: #a78bfa;
+  --svg-violet-bg: #2e1065;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--surface-canvas);
+  color: var(--ink-primary);
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+.font-math {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Technical whiteboard grid (adapts cleanly to Light & Dark themes) */
+.bg-whiteboard-grid {
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(to right, rgba(226, 232, 240, 0.55) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(226, 232, 240, 0.55) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.dark .bg-whiteboard-grid {
+  background-color: #0b1120;
+  background-image:
+    linear-gradient(to right, rgba(51, 65, 85, 0.42) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(51, 65, 85, 0.42) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Custom engineering range slider */
+input[type="range"].eng-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 3px;
+  background: #e2e8f0;
+  outline: none;
+}
+
+.dark input[type="range"].eng-slider {
+  background: #334155;
+}
+
+input[type="range"].eng-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #1d4ed8;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.28);
+  cursor: pointer;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dark input[type="range"].eng-slider::-webkit-slider-thumb {
+  background: #60a5fa;
+  border-color: #0f172a;
+}
+
+input[type="range"].eng-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type="range"].eng-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #1d4ed8;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.28);
+  cursor: pointer;
+}
+
+.dark input[type="range"].eng-slider::-moz-range-thumb {
+  background: #60a5fa;
+  border-color: #0f172a;
+}
+
+input[type="range"].eng-slider:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+
+@keyframes flowDash {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+.animate-current-flow {
+  stroke-dasharray: 6 8;
+  animation: flowDash 1.1s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-current-flow {
+    animation: none;
+  }
+}

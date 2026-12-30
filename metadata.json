@@ -1,0 +1,6 @@
+{
+  "name": "Circuitos AC — Pizarra Interactiva",
+  "description": "Recurso interactivo de clase para el análisis fasorial de circuitos eléctricos en corriente alterna: LVK, LCK, divisores de voltaje y corriente y evaluación conceptual. Docente: Esteban Briceño Sánchez.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
